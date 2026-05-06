@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phần mềm Tính Dầm - Beam Calculator</title>
+  <meta name="description" content="Ứng dụng tính toán kết cấu dầm: phản lực, lực cắt, mô men uốn, độ võng. Hỗ trợ dầm đơn giản, công xôn, hai đầu ngàm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="16" width="32" height="5" rx="2" fill="url(#beam-grad)"/>
+            <circle cx="6" cy="21" r="4" fill="url(#support-grad)" opacity="0.9"/>
+            <circle cx="30" cy="21" r="4" fill="url(#support-grad)" opacity="0.9"/>
+            <line x1="18" y1="8" x2="18" y2="16" stroke="#7c6cff" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <polygon points="18,6 15,10 21,10" fill="#7c6cff"/>
+            <defs>
+              <linearGradient id="beam-grad" x1="0" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7c6cff"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="support-grad" x1="0" y1="0" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#7c6cff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">BeamCalc Pro</h1>
+          <p class="logo-sub">Phần mềm tính toán kết cấu dầm</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge">v2.0</span>
+        <span class="badge badge-green">Miễn phí</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- LEFT PANEL: Inputs -->
+    <aside class="panel panel-left" id="input-panel">
+
+      <!-- SECTION 1: Loại dầm -->
+      <section class="card" id="beam-type-card">
+        <div class="card-header">
+          <span class="card-icon">🏗️</span>
+          <h2 class="card-title">Loại dầm</h2>
+        </div>
+        <div class="beam-type-grid">
+          <label class="beam-type-btn active" id="btn-simply" for="beam-simply">
+            <input type="radio" name="beamType" id="beam-simply" value="simply" checked />
+            <div class="beam-type-icon">
+              <svg viewBox="0 0 80 30"><rect x="5" y="10" width="70" height="6" rx="2" fill="currentColor" opacity="0.8"/><polygon points="5,16 0,26 10,26" fill="#38bdf8"/><polygon points="75,16 70,26 80,26" fill="#38bdf8"/><line x1="0" y1="26" x2="10" y2="26" stroke="#38bdf8" stroke-width="2"/><line x1="70" y1="26" x2="80" y2="26" stroke="#38bdf8" stroke-width="2"/></svg>
+            </div>
+            <span>Đơn giản</span>
+          </label>
+          <label class="beam-type-btn" id="btn-cantilever" for="beam-cantilever">
+            <input type="radio" name="beamType" id="beam-cantilever" value="cantilever" />
+            <div class="beam-type-icon">
+              <svg viewBox="0 0 80 30"><rect x="5" y="10" width="60" height="6" rx="2" fill="currentColor" opacity="0.8"/><rect x="0" y="5" width="8" height="20" rx="1" fill="#7c6cff" opacity="0.9"/><line x1="0" y1="5" x2="0" y2="25" stroke="#7c6cff" stroke-width="3"/></svg>
+            </div>
+            <span>Công xôn</span>
+          </label>
+          <label class="beam-type-btn" id="btn-fixed-pinned" for="beam-fixed-pinned">
+            <input type="radio" name="beamType" id="beam-fixed-pinned" value="fixedPinned" />
+            <div class="beam-type-icon">
+              <svg viewBox="0 0 80 30"><rect x="5" y="10" width="68" height="6" rx="2" fill="currentColor" opacity="0.8"/><rect x="0" y="5" width="8" height="20" rx="1" fill="#7c6cff" opacity="0.9"/><polygon points="73,16 68,26 78,26" fill="#38bdf8"/><line x1="68" y1="26" x2="78" y2="26" stroke="#38bdf8" stroke-width="2"/></svg>
+            </div>
+            <span>Ngàm - Khớp</span>
+          </label>
+          <label class="beam-type-btn" id="btn-fixed-fixed" for="beam-fixed-fixed">
+            <input type="radio" name="beamType" id="beam-fixed-fixed" value="fixedFixed" />
+            <div class="beam-type-icon">
+              <svg viewBox="0 0 80 30"><rect x="8" y="10" width="64" height="6" rx="2" fill="currentColor" opacity="0.8"/><rect x="0" y="5" width="8" height="20" rx="1" fill="#7c6cff" opacity="0.9"/><rect x="72" y="5" width="8" height="20" rx="1" fill="#7c6cff" opacity="0.9"/></svg>
+            </div>
+            <span>Hai đầu ngàm</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Kích thước dầm -->
+      <section class="card" id="beam-dim-card">
+        <div class="card-header">
+          <span class="card-icon">📐</span>
+          <h2 class="card-title">Kích thước dầm</h2>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="beamLength">Chiều dài L</label>
+          <div class="input-with-unit">
+            <input type="number" id="beamLength" class="form-input" value="6" min="0.1" step="0.1" />
+            <span class="unit">m</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Tiết diện -->
+      <section class="card" id="section-card">
+        <div class="card-header">
+          <span class="card-icon">⬛</span>
+          <h2 class="card-title">Tiết diện</h2>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sectionType">Loại tiết diện</label>
+          <select id="sectionType" class="form-select">
+            <option value="rect">Chữ nhật</option>
+            <option value="circle">Hình tròn</option>
+            <option value="ibeam">Chữ I (I-Beam)</option>
+          </select>
+        </div>
+        <div id="section-rect-inputs">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="secWidth">Bề rộng b</label>
+              <div class="input-with-unit">
+                <input type="number" id="secWidth" class="form-input" value="200" min="1" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="secHeight">Chiều cao h</label>
+              <div class="input-with-unit">
+                <input type="number" id="secHeight" class="form-input" value="400" min="1" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="section-circle-inputs" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="secDiameter">Đường kính D</label>
+            <div class="input-with-unit">
+              <input type="number" id="secDiameter" class="form-input" value="300" min="1" />
+              <span class="unit">mm</span>
+            </div>
+          </div>
+        </div>
+        <div id="section-ibeam-inputs" class="hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ibH">H (cao)</label>
+              <div class="input-with-unit">
+                <input type="number" id="ibH" class="form-input" value="400" min="1" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ibB">B (rộng)</label>
+              <div class="input-with-unit">
+                <input type="number" id="ibB" class="form-input" value="200" min="1" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ibTf">tf (cánh)</label>
+              <div class="input-with-unit">
+                <input type="number" id="ibTf" class="form-input" value="16" min="1" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ibTw">tw (bụng)</label>
+              <div class="input-with-unit">
+                <input type="number" id="ibTw" class="form-input" value="10" min="1" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Section properties display -->
+        <div class="section-props" id="section-props">
+          <div class="prop-item"><span class="prop-lbl">I (moment quán tính)</span><span class="prop-val" id="propI">—</span></div>
+          <div class="prop-item"><span class="prop-lbl">W (moment chống uốn)</span><span class="prop-val" id="propW">—</span></div>
+          <div class="prop-item"><span class="prop-lbl">A (diện tích)</span><span class="prop-val" id="propA">—</span></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Vật liệu -->
+      <section class="card" id="material-card">
+        <div class="card-header">
+          <span class="card-icon">🧱</span>
+          <h2 class="card-title">Vật liệu</h2>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="materialType">Vật liệu</label>
+          <select id="materialType" class="form-select">
+            <option value="steel">Thép (E = 210,000 MPa)</option>
+            <option value="concrete">Bê tông (E = 30,000 MPa)</option>
+            <option value="wood">Gỗ (E = 12,000 MPa)</option>
+            <option value="custom">Tùy chỉnh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modulus">Modulus đàn hồi E</label>
+          <div class="input-with-unit">
+            <input type="number" id="modulus" class="form-input" value="210000" min="1" />
+            <span class="unit">MPa</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Tải trọng -->
+      <section class="card" id="load-card">
+        <div class="card-header">
+          <span class="card-icon">⬇️</span>
+          <h2 class="card-title">Tải trọng</h2>
+          <button class="btn-icon" id="btn-add-load" title="Thêm tải trọng">+</button>
+        </div>
+        <div id="loads-list"></div>
+        <button class="btn-outline btn-block" id="btn-add-load-2">
+          + Thêm tải trọng
+        </button>
+      </section>
+
+      <!-- Calculate Button -->
+      <button class="btn-calc" id="btn-calculate">
+        <span>⚡</span> Tính toán
+      </button>
+    </aside>
+
+    <!-- RIGHT PANEL: Results -->
+    <div class="panel panel-right" id="result-panel">
+
+      <!-- Beam Diagram -->
+      <section class="card card-full" id="beam-diagram-card">
+        <div class="card-header">
+          <span class="card-icon">📊</span>
+          <h2 class="card-title">Sơ đồ dầm & Tải trọng</h2>
+        </div>
+        <canvas id="beamCanvas" class="diagram-canvas"></canvas>
+      </section>
+
+      <!-- Results Summary -->
+      <section class="card card-full hidden" id="results-card">
+        <div class="card-header">
+          <span class="card-icon">✅</span>
+          <h2 class="card-title">Kết quả tính toán</h2>
+        </div>
+        <div class="results-grid" id="results-grid"></div>
+      </section>
+
+      <!-- SFD -->
+      <section class="card card-full hidden" id="sfd-card">
+        <div class="card-header">
+          <span class="card-icon">📈</span>
+          <h2 class="card-title">Biểu đồ Lực cắt (SFD)</h2>
+          <span class="chart-unit">kN</span>
+        </div>
+        <canvas id="sfdCanvas" class="diagram-canvas"></canvas>
+      </section>
+
+      <!-- BMD -->
+      <section class="card card-full hidden" id="bmd-card">
+        <div class="card-header">
+          <span class="card-icon">📉</span>
+          <h2 class="card-title">Biểu đồ Mô men uốn (BMD)</h2>
+          <span class="chart-unit">kN·m</span>
+        </div>
+        <canvas id="bmdCanvas" class="diagram-canvas"></canvas>
+      </section>
+
+      <!-- Deflection -->
+      <section class="card card-full hidden" id="deflection-card">
+        <div class="card-header">
+          <span class="card-icon">📐</span>
+          <h2 class="card-title">Biểu đồ Độ võng (Deflection)</h2>
+          <span class="chart-unit">mm</span>
+        </div>
+        <canvas id="deflCanvas" class="diagram-canvas"></canvas>
+      </section>
+
+      <!-- Stress Check -->
+      <section class="card card-full hidden" id="stress-card">
+        <div class="card-header">
+          <span class="card-icon">🔬</span>
+          <h2 class="card-title">Kiểm tra ứng suất</h2>
+        </div>
+        <div id="stress-content"></div>
+      </section>
+
+      <!-- Placeholder (before calc) -->
+      <div class="placeholder-state" id="placeholder-state">
+        <div class="placeholder-icon">🏗️</div>
+        <h3>Sẵn sàng tính toán</h3>
+        <p>Nhập thông số và nhấn <strong>Tính toán</strong> để xem kết quả biểu đồ lực cắt, mô men uốn và độ võng.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>BeamCalc Pro &copy; 2026 — Tính toán kết cấu dầm theo TCVN &amp; Eurocode. Kết quả chỉ mang tính tham khảo.</p>
+  </footer>
+
+  <script src="beam-calculator.js"></script>
+  <script src="chart-beam.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
